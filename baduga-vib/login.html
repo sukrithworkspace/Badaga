@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Sign in — BADUGA VIB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body{ display:flex; align-items:center; justify-content:center; min-height:100vh; padding:20px;
+    background:linear-gradient(120deg, rgba(79,168,140,0.14), rgba(232,163,61,0.10), rgba(79,168,140,0.14)), var(--bg);
+    background-size:200% 200%; animation:bvGradientShift 12s ease infinite; }
+  .auth-card{ width:100%; max-width:380px; background:var(--bg-elevated); border:1px solid var(--border);
+    border-radius:var(--radius-lg); padding:32px; box-shadow:var(--shadow-2);
+    animation:bvPopIn .5s cubic-bezier(.2,.8,.2,1) both; }
+  .auth-head{ text-align:center; margin-bottom:22px; }
+  .auth-head img{ width:56px; height:56px; margin:0 auto 10px; animation:bvFadeInUp .5s ease both; }
+  .auth-head h1{ font-size:20px; margin:0; }
+  .auth-head p{ color:var(--text-muted); font-size:13px; margin:4px 0 0; }
+  .tabs{ display:flex; background:var(--surface); border-radius:999px; padding:4px; margin-bottom:22px; }
+  .tabs button{ flex:1; border:none; background:transparent; color:var(--text-muted); padding:9px 0; border-radius:999px; font-weight:700; font-size:13px; }
+  .tabs button.active{ background:var(--accent); color:#12170F; }
+  .panel{ display:none; }
+  .panel.active{ display:block; }
+  .hint{ font-size:12px; color:var(--text-faint); margin-top:-8px; margin-bottom:16px; }
+  .divider{ display:flex; align-items:center; gap:10px; color:var(--text-faint); font-size:11px; margin:16px 0; text-transform:uppercase; letter-spacing:.08em; }
+  .divider::before,.divider::after{ content:""; flex:1; height:1px; background:var(--border); }
+  .switch-link{ text-align:center; font-size:13px; color:var(--text-muted); margin-top:14px; }
+  .switch-link a{ color:var(--accent); font-weight:700; }
+</style>
+</head>
+<body>
+  <div class="tilt-3d-wrap">
+  <div class="auth-card" id="authCard">
+    <div class="auth-head">
+      <img src="assets/logo.svg" alt="BADUGA VIB logo" />
+      <h1>BADUGA VIB</h1>
+      <p>Your Sound. Your Vibe. Offline.</p>
+    </div>
+
+    <div class="tabs">
+      <button id="tabUser" class="active">Listener</button>
+      <button id="tabAdmin">Admin</button>
+    </div>
+
+    <!-- LISTENER PANEL -->
+    <div id="panelUser" class="panel active">
+      <div id="userLoginForm">
+        <div class="field">
+          <label>Username</label>
+          <input type="text" id="userLoginName" placeholder="your username" autocomplete="username">
+        </div>
+        <div class="field">
+          <label>Password</label>
+          <input type="password" id="userLoginPass" placeholder="••••••••" autocomplete="current-password">
+        </div>
+        <button class="btn btn-primary btn-block" id="userLoginBtn">Sign in</button>
+        <div class="divider">or</div>
+        <button class="btn btn-outline btn-block" id="guestBtn">Continue as Guest</button>
+        <p class="switch-link">New here? <a href="#" id="showRegister">Create an account</a></p>
+      </div>
+
+      <div id="userRegisterForm" style="display:none;">
+        <div class="field">
+          <label>Choose a username</label>
+          <input type="text" id="regName" placeholder="e.g. sathish_v">
+        </div>
+        <div class="field">
+          <label>Choose a password</label>
+          <input type="password" id="regPass" placeholder="min. 4 characters">
+        </div>
+        <button class="btn btn-primary btn-block" id="registerBtn">Create account</button>
+        <p class="switch-link">Already have an account? <a href="#" id="showLogin">Sign in</a></p>
+      </div>
+    </div>
+
+    <!-- ADMIN PANEL -->
+    <div id="panelAdmin" class="panel">
+      <p class="hint">Admins can upload and manage the music library.</p>
+      <div class="field">
+        <label>Admin username</label>
+        <input type="text" id="adminLoginName" placeholder="admin" autocomplete="username">
+      </div>
+      <div class="field">
+        <label>Admin password</label>
+        <input type="password" id="adminLoginPass" placeholder="••••••••" autocomplete="current-password">
+      </div>
+      <button class="btn btn-primary btn-block" id="adminLoginBtn">Sign in as Admin</button>
+      <p class="hint" style="margin-top:14px;">Default demo login — admin / admin123</p>
+    </div>
+  </div>
+  </div>
+
+<script src="js/db.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/login.js"></script>
+</body>
+</html>

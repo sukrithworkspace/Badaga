@@ -1,0 +1,170 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Settings — BADUGA VIB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  .settings-wrap{ max-width:560px; }
+  .set-card{ background:var(--surface); border:1px solid var(--border); border-radius:var(--radius-md); padding:20px 22px; margin-bottom:18px; }
+  .set-card h3{ margin:0 0 4px; font-size:15px; }
+  .set-card .desc{ color:var(--text-muted); font-size:12.5px; margin:0 0 16px; }
+  .opt-row{ display:flex; align-items:center; justify-content:space-between; padding:12px 0; border-top:1px solid var(--border); }
+  .opt-row:first-of-type{ border-top:none; padding-top:0; }
+  .opt-row .opt-label{ font-size:14px; font-weight:600; }
+  .opt-row .opt-sub{ font-size:12px; color:var(--text-muted); margin-top:2px; }
+
+  .swatches{ display:flex; gap:10px; }
+  .swatch{ width:30px; height:30px; border-radius:50%; border:2px solid transparent; cursor:pointer; }
+  .swatch.active{ border-color:var(--text); }
+  .sw-amber{ background:linear-gradient(135deg,#E8A33D,#F4C877); }
+  .sw-teal{ background:linear-gradient(135deg,#4FA88C,#7FD1B9); }
+  .sw-rose{ background:linear-gradient(135deg,#E1553D,#F0806C); }
+
+  .toggle{ position:relative; width:44px; height:24px; }
+  .toggle input{ opacity:0; width:0; height:0; }
+  .slider-tg{ position:absolute; inset:0; background:var(--border); border-radius:999px; transition:.2s; cursor:pointer; }
+  .slider-tg::before{ content:""; position:absolute; width:18px; height:18px; left:3px; top:3px; background:#fff; border-radius:50%; transition:.2s; }
+  .toggle input:checked + .slider-tg{ background:var(--accent); }
+  .toggle input:checked + .slider-tg::before{ transform:translateX(20px); }
+
+  .theme-choice{ display:flex; gap:10px; }
+  .theme-btn{ flex:1; padding:10px; border-radius:var(--radius-sm); border:1px solid var(--border); background:var(--bg-elevated); color:var(--text-muted); font-weight:700; font-size:13px; text-align:center; }
+  .theme-btn.active{ border-color:var(--accent); color:var(--accent); }
+</style>
+</head>
+<body>
+<div class="app-shell">
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="logo">
+      <div class="name">BADUGA VIB<span id="sideLabel">SETTINGS</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#" id="backLink">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M19 12H5"/><path d="M12 19l-7-7 7-7"/></svg>
+        Back to library
+      </a>
+      <a href="#" class="active">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1h.1a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer stack">
+      <div class="user-chip">
+        <div class="avatar" id="avatarInitial">U</div>
+        <div class="meta">
+          <div class="u-name" id="sideUsername">User</div>
+          <div class="u-role" id="sideRole">Listener</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-block" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <main class="main page-fade-in">
+    <div class="topbar">
+      <div class="row">
+        <button class="mobile-menu-btn" id="mobileMenuBtn" title="Menu">
+          <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+        </button>
+        <div>
+          <h1>Settings</h1>
+          <div class="sub">Manage your account, appearance, and playback</div>
+        </div>
+      </div>
+    </div>
+
+    <div class="settings-wrap">
+
+      <div class="set-card">
+        <h3>Appearance</h3>
+        <p class="desc">Change how BADUGA VIB looks.</p>
+        <div class="opt-row" style="border:none; padding-top:0;">
+          <div>
+            <div class="opt-label">Theme</div>
+            <div class="opt-sub">Dark is easiest on the eyes for long sessions</div>
+          </div>
+        </div>
+        <div class="theme-choice">
+          <button class="theme-btn" data-theme="dark">Dark</button>
+          <button class="theme-btn" data-theme="light">Light</button>
+        </div>
+        <div class="opt-row">
+          <div>
+            <div class="opt-label">Accent color</div>
+            <div class="opt-sub">Personalize highlights and buttons</div>
+          </div>
+          <div class="swatches">
+            <div class="swatch sw-amber" data-accent="amber" title="Amber"></div>
+            <div class="swatch sw-teal" data-accent="teal" title="Teal"></div>
+            <div class="swatch sw-rose" data-accent="rose" title="Rose"></div>
+          </div>
+        </div>
+      </div>
+
+      <div class="set-card">
+        <h3>Playback</h3>
+        <p class="desc">Control how songs play back offline.</p>
+        <div class="opt-row" style="border:none; padding-top:0;">
+          <div>
+            <div class="opt-label">Autoplay next song</div>
+            <div class="opt-sub">Continue queue automatically when a track ends</div>
+          </div>
+          <label class="toggle">
+            <input type="checkbox" id="autoplayToggle">
+            <span class="slider-tg"></span>
+          </label>
+        </div>
+        <div class="opt-row">
+          <div>
+            <div class="opt-label">Default volume</div>
+            <div class="opt-sub" id="volValue">80%</div>
+          </div>
+          <input type="range" id="volSlider" min="0" max="1" step="0.01" style="width:140px;">
+        </div>
+      </div>
+
+      <div class="set-card" id="accountCard">
+        <h3>Account</h3>
+        <p class="desc">Update your profile details.</p>
+        <div class="field">
+          <label>Display name</label>
+          <input type="text" id="nameInput">
+        </div>
+        <button class="btn btn-outline" id="saveNameBtn">Save name</button>
+
+        <div id="passwordSection" style="margin-top:20px; padding-top:18px; border-top:1px solid var(--border);">
+          <div class="field">
+            <label>Current password</label>
+            <input type="password" id="curPass">
+          </div>
+          <div class="field">
+            <label>New password</label>
+            <input type="password" id="newPass">
+          </div>
+          <button class="btn btn-outline" id="changePassBtn">Update password</button>
+        </div>
+      </div>
+
+      <div class="set-card">
+        <h3>Storage</h3>
+        <p class="desc" id="storageDesc">Your library is stored fully offline in this browser.</p>
+        <button class="btn btn-danger" id="clearLibraryBtn">Clear entire library</button>
+      </div>
+
+    </div>
+  </main>
+</div>
+
+<div id="toast-root"></div>
+<div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+<script src="js/db.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/settings.js"></script>
+</body>
+</html>

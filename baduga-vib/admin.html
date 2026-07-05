@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Admin — BADUGA VIB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&family=JetBrains+Mono:wght@500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+<div class="app-shell">
+  <!-- SIDEBAR -->
+  <aside class="sidebar">
+    <div class="brand">
+      <img src="assets/logo.svg" alt="logo">
+      <div class="name">BADUGA VIB<span>ADMIN PANEL</span></div>
+    </div>
+    <nav class="nav">
+      <a href="#" class="active" data-view="libraryView">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="7" height="7" rx="1.5"/><rect x="14" y="3" width="7" height="7" rx="1.5"/><rect x="3" y="14" width="7" height="7" rx="1.5"/><rect x="14" y="14" width="7" height="7" rx="1.5"/></svg>
+        Manage Tracks
+      </a>
+      <a href="#" data-view="uploadView">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/></svg>
+        Upload
+      </a>
+      <a href="library.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 18V5l12-2v13"/><circle cx="6" cy="18" r="3"/><circle cx="18" cy="16" r="3"/></svg>
+        Song Library
+      </a>
+      <a href="settings.html">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="12" cy="12" r="3"/><path d="M19.4 15a1.7 1.7 0 00.3 1.9l.1.1a2 2 0 11-2.8 2.8l-.1-.1a1.7 1.7 0 00-1.9-.3 1.7 1.7 0 00-1 1.5V21a2 2 0 11-4 0v-.1a1.7 1.7 0 00-1-1.6 1.7 1.7 0 00-1.9.3l-.1.1a2 2 0 11-2.8-2.8l.1-.1a1.7 1.7 0 00.3-1.9 1.7 1.7 0 00-1.5-1H3a2 2 0 110-4h.1a1.7 1.7 0 001.5-1 1.7 1.7 0 00-.3-1.9l-.1-.1a2 2 0 112.8-2.8l.1.1a1.7 1.7 0 001.9.3H9a1.7 1.7 0 001-1.5V3a2 2 0 114 0v.1a1.7 1.7 0 001 1.5 1.7 1.7 0 001.9-.3l.1-.1a2 2 0 112.8 2.8l-.1.1a1.7 1.7 0 00-.3 1.9V9a1.7 1.7 0 001.5 1h.1a2 2 0 110 4h-.1a1.7 1.7 0 00-1.5 1z"/></svg>
+        Settings
+      </a>
+    </nav>
+    <div class="sidebar-footer stack">
+      <div class="user-chip">
+        <div class="avatar" id="avatarInitial">A</div>
+        <div class="meta">
+          <div class="u-name" id="sideUsername">Admin</div>
+          <div class="u-role">Administrator</div>
+        </div>
+      </div>
+      <button class="btn btn-outline btn-block" id="logoutBtn">Log out</button>
+    </div>
+  </aside>
+
+  <!-- MAIN -->
+  <main class="main page-fade-in">
+
+    <!-- LIBRARY VIEW -->
+    <section id="libraryView">
+      <div class="topbar">
+        <div class="row">
+          <button class="mobile-menu-btn" id="mobileMenuBtn" title="Menu">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 6h18"/><path d="M3 12h18"/><path d="M3 18h18"/></svg>
+          </button>
+          <div>
+            <h1>Music Library</h1>
+            <div class="sub" id="trackCountSub">0 tracks</div>
+          </div>
+        </div>
+        <div class="row">
+          <div class="search-box">
+            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="11" cy="11" r="7"/><path d="M21 21l-4.3-4.3"/></svg>
+            <input type="text" id="searchInput" placeholder="Search title or artist...">
+          </div>
+          <button class="btn btn-primary" id="goUploadBtn">+ Add MP3</button>
+        </div>
+      </div>
+
+      <div id="libraryList" class="stack tilt-3d-wrap"></div>
+      <div id="libraryEmpty" class="empty-state" style="display:none;">
+        <h3>No tracks yet</h3>
+        <p>Upload your first MP3 to start building the library.</p>
+        <button class="btn btn-primary" id="emptyUploadBtn" style="margin-top:14px;">+ Add MP3</button>
+      </div>
+    </section>
+
+    <!-- UPLOAD VIEW -->
+    <section id="uploadView" style="display:none;">
+      <div class="topbar">
+        <div>
+          <h1>Add tracks</h1>
+          <div class="sub">Drag & drop one or more MP3s — titles are auto-named from the file, stored locally for offline playback.</div>
+        </div>
+      </div>
+
+      <div style="max-width:520px;">
+        <div class="dropzone" id="audioDropzone">
+          <div class="dz-icon">
+            <svg viewBox="0 0 24 24" width="24" height="24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 3v12"/><path d="M7 8l5-5 5 5"/><rect x="3" y="15" width="18" height="6" rx="1.5"/></svg>
+          </div>
+          <h4>Drag MP3s here, or click to browse</h4>
+          <p>Multiple files upload one after another automatically</p>
+          <input type="file" id="fAudio" accept="audio/mpeg,audio/mp3,audio/*" multiple>
+        </div>
+
+        <div id="uploadQueue" class="upload-queue"></div>
+
+        <div class="field" style="margin-top:20px;">
+          <label>Cover image for the next upload (optional)</label>
+        </div>
+        <div class="dropzone" id="coverDropzone" style="padding:20px;">
+          <div class="dz-icon" style="width:38px;height:38px;">
+            <svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><rect x="3" y="3" width="18" height="18" rx="2"/><circle cx="8.5" cy="8.5" r="1.5"/><path d="M21 15l-5-5-11 11"/></svg>
+          </div>
+          <h4 style="font-size:13px;">Drag a cover image here</h4>
+          <p id="coverDzHint">Applies to single-file uploads only</p>
+          <input type="file" id="fCover" accept="image/*">
+        </div>
+
+        <details style="margin-top:18px;">
+          <summary style="cursor:pointer; color:var(--text-muted); font-size:13px;">Prefer manual entry for a single track?</summary>
+          <div style="margin-top:14px;">
+            <div class="field">
+              <label>Song title</label>
+              <input type="text" id="fTitle" placeholder="e.g. Nilgiri Breeze">
+            </div>
+            <div class="field">
+              <label>Artist</label>
+              <input type="text" id="fArtist" placeholder="e.g. Baduga Beats">
+            </div>
+            <div class="row">
+              <button class="btn btn-primary" id="saveTrackBtn">Save track</button>
+              <button class="btn btn-outline" id="cancelUploadBtn">Cancel</button>
+            </div>
+          </div>
+        </details>
+      </div>
+    </section>
+
+  </main>
+</div>
+
+<!-- EDIT MODAL -->
+<div id="editModal" class="modal-backdrop" style="display:none;">
+  <div class="modal">
+    <h3>Edit track</h3>
+    <div class="field">
+      <label>Song title</label>
+      <input type="text" id="editTitle">
+    </div>
+    <div class="field">
+      <label>Artist</label>
+      <input type="text" id="editArtist">
+    </div>
+    <div class="field">
+      <label>Replace cover image (optional)</label>
+      <input type="file" id="editCover" accept="image/*">
+    </div>
+    <button class="btn btn-outline btn-block" id="editAutoCoverBtn" style="margin-bottom:16px;">✨ Auto-generate cover from title</button>
+    <div class="modal-actions">
+      <button class="btn btn-primary btn-block" id="editSaveBtn">Save changes</button>
+      <button class="btn btn-outline btn-block" id="editCancelBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<!-- DELETE CONFIRM MODAL -->
+<div id="deleteModal" class="modal-backdrop" style="display:none;">
+  <div class="modal">
+    <h3>Delete this track?</h3>
+    <p style="color:var(--text-muted); font-size:14px; margin-top:-10px;">This removes it permanently from the offline library. This can't be undone.</p>
+    <div class="modal-actions">
+      <button class="btn btn-danger btn-block" id="confirmDeleteBtn">Delete</button>
+      <button class="btn btn-outline btn-block" id="cancelDeleteBtn">Cancel</button>
+    </div>
+  </div>
+</div>
+
+<div id="toast-root"></div>
+<div class="mobile-nav-backdrop" id="mobileNavBackdrop"></div>
+
+<script src="js/db.js"></script>
+<script src="js/animations.js"></script>
+<script src="js/admin.js"></script>
+</body>
+</html>

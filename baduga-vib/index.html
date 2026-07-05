@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>BADUGA VIB</title>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<link rel="icon" href="assets/logo.svg" type="image/svg+xml">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@600;700;800&family=Inter:wght@400;500;600&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/style.css">
+<style>
+  body{
+    display:flex; align-items:center; justify-content:center; height:100vh; overflow:hidden;
+    background:
+      radial-gradient(circle at 20% 20%, rgba(79,168,140,0.14), transparent 40%),
+      radial-gradient(circle at 80% 80%, rgba(232,163,61,0.14), transparent 40%),
+      var(--bg);
+  }
+  .splash{ text-align:center; }
+  .splash .logo-wrap{ width:120px; height:120px; margin:0 auto 22px; filter:drop-shadow(0 10px 30px rgba(232,163,61,0.25)); }
+  .splash h1{
+    font-size:34px; margin:0; letter-spacing:.03em; font-weight:800;
+    background:linear-gradient(90deg, var(--accent-soft), var(--accent-2-soft));
+    -webkit-background-clip:text; background-clip:text; -webkit-text-fill-color:transparent;
+  }
+  .splash p.tag{ color:var(--text-muted); margin:8px 0 30px; font-size:13px; letter-spacing:.14em; text-transform:uppercase; }
+  .bar{ width:220px; height:4px; border-radius:4px; background:var(--border); margin:0 auto; overflow:hidden; }
+  .bar .fill{ height:100%; width:0%; background:linear-gradient(90deg, var(--accent), var(--accent-2)); border-radius:4px; transition:width .18s ease; }
+  .splash .status{ margin-top:14px; font-size:12px; color:var(--text-faint); font-family:var(--font-mono); }
+</style>
+</head>
+<body>
+  <div class="splash">
+    <div class="logo-wrap">
+      <img src="assets/logo.svg" alt="BADUGA VIB logo" />
+    </div>
+    <h1>BADUGA VIB</h1>
+    <p class="tag">Your Sound. Your Vibe. Offline.</p>
+    <div class="bar"><div class="fill" id="loadFill"></div></div>
+    <div class="status" id="loadStatus">Waking up the hills…</div>
+  </div>
+
+<script src="js/db.js"></script>
+<script>
+  BVSettings.apply();
+  const fill = document.getElementById("loadFill");
+  const status = document.getElementById("loadStatus");
+  const messages = ["Waking up the hills…", "Tuning the strings…", "Loading your library…", "Almost there…"];
+  let pct = 0;
+  const timer = setInterval(() => {
+    pct += Math.random() * 18 + 8;
+    if (pct >= 100) {
+      pct = 100;
+      fill.style.width = "100%";
+      status.textContent = "Ready";
+      clearInterval(timer);
+      setTimeout(redirect, 350);
+      return;
+    }
+    fill.style.width = pct + "%";
+    status.textContent = messages[Math.min(messages.length - 1, Math.floor(pct / 26))];
+  }, 220);
+
+  function redirect() {
+    const session = BVAuth.currentUser();
+    if (session) {
+      window.location.href = session.role === "admin" ? "admin.html" : "user.html";
+    } else {
+      window.location.href = "login.html";
+    }
+  }
+</script>
+</body>
+</html>
